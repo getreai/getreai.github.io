@@ -42,16 +42,22 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Added project descriptions, preview subtasks, and JSON backup/export and restore. These changes need a full browser walkthrough before release.
 - [x] Built a browser-preview research space for project questions, notes, links, references, and journal entries, with task links and backup support. Full browser testing remains.
 - [x] Added a browser-preview notes board with colors, pinning, checklists, search, archiving, optional project links, and backup support. Full browser testing remains.
+- [x] Implemented browser-preview global search, labels on workspace items, and note/checklist-to-task conversion with source references. Storage and backup checks passed; a full browser walkthrough is still needed.
+- [x] Implemented a preview task board, project templates, and recoverable trash for whole tasks, notes, research items, and reading-list references. Checklist and subtask item deletions are not recoverable. Browser walkthrough remains.
+- [x] Implemented preview DOI lookup with an explicit metadata review, a project reading list, structured citation fields, BibTeX export, and links from references to notes with backlinks. These need browser and compatibility testing.
+- [x] Evaluated PDF attachments and annotation options in `PDF_OPTIONS.md`; PDF uploads and annotations are not implemented.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
 
-The code is an initial implementation. The public site includes the browser-only workspace preview, research space, notes board, and backup tools. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. Accounts remain unavailable until Supabase is configured. A full browser walkthrough of the latest features is still needed.
+The code is an initial implementation. The public site includes the browser-only workspace preview, research space, notes board, and backup tools. The task board, templates, trash, DOI lookup, reading list, and citations are on `workspace-development` and are not yet published. Automated checks passed for templates, trash restore, citation formatting, linked notes, and backup compatibility; Crossref responded to a connection check. A full browser walkthrough is still needed.
+
+Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. Accounts remain unavailable until Supabase is configured.
 
 ## Remaining implementation steps
 
 1. **Make the existing preview dependable:** Test project and task management, research, notes, backups, calendar dates, and responsive layouts. Verify that changes survive a browser refresh and improve empty and error states.
-2. **Build the next workspace improvements:** Add global search across projects, tasks, notes, and research; labels and tags; and a note-to-task action. Include backup compatibility and tests for each feature.
+2. **Verify the next workspace improvements:** Walk through global search, labels, note-to-task conversion, the task board, trash, templates, DOI lookup, reading lists, citations, and note backlinks in the browser, including backup compatibility and mobile layouts.
 3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
 4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.
 5. **Publish and verify:** Deploy the chosen release from `main`, test the public website on desktop and mobile, and verify any authentication redirects when accounts are enabled.
@@ -60,18 +66,18 @@ The code is an initial implementation. The public site includes the browser-only
 
 ### Next: connect the workspace
 
-- [ ] Global search across projects, tasks, notes, and research materials.
-- [ ] Labels and tags to organize work across projects and filter results.
-- [ ] Convert a note or checklist item into a task while retaining its source.
-- [ ] Task board with To do, In progress, and Done views.
-- [ ] Recoverable trash for accidentally deleted items and project templates.
+- [x] Implemented in preview: global search across projects, tasks, notes, and research materials; needs browser testing.
+- [x] Implemented in preview: labels on workspace items and label filtering; needs browser testing.
+- [x] Implemented in preview: convert a note or checklist item into a task while retaining its source; needs browser testing.
+- [x] Implemented in preview: task board with To do, In progress, and Done views; status changes use a menu.
+- [x] Implemented in preview: trash for whole tasks, notes, research items, and reading-list references, plus project templates. Full browser testing remains.
 
 ### Then: strengthen research
 
-- [ ] DOI lookup to suggest publication metadata using [Crossref's REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/); let users review the result.
-- [ ] Reading list with reading status, priority, and notes.
-- [ ] Structured citation details and export; linked notes and backlinks.
-- [ ] Evaluate PDF attachments and annotations, including storage, access, and cost requirements.
+- [x] Implemented in preview: DOI lookup using [Crossref's REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) with review before applying results.
+- [x] Implemented in preview: reading list with reading status, priority, and notes.
+- [x] Implemented in preview: citation fields, BibTeX export, a linked note per reference, and note backlinks; expand citation formats and linking after testing.
+- [x] Evaluated PDF attachments and annotations in `PDF_OPTIONS.md`; implementation remains deferred.
 
 ### Later: planning, AI, and accounts
 
