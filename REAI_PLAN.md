@@ -52,7 +52,7 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
 
-The code is an initial implementation. The public site is being updated with the browser-only workspace, research space, notes board, backups, task board, templates, trash, DOI lookup, reading list, citations, timeline, dependencies, recurring tasks, and in-app reminders. Automated checks passed for planning logic, templates, trash restore, citation formatting, linked notes, and backup compatibility; Crossref responded to a connection check. A full browser walkthrough is still needed.
+The code is an initial implementation. The public release includes the browser-only workspace, research space, notes board, backups, task board, templates, trash, DOI lookup, reading list, citations, timeline, dependencies, recurring tasks, and in-app reminders. Automated checks passed for planning logic, templates, trash restore, citation formatting, linked notes, and backup compatibility; Crossref responded to a connection check. A full browser walkthrough is still needed.
 
 Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. Accounts remain unavailable until Supabase is configured.
 
