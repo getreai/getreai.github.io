@@ -6,7 +6,7 @@ ReAI is a personal workspace for organizing projects, tasks, and schedules, with
 
 ## Website and user journey
 
-The public address is <https://getreai.github.io/>. The landing page is in the [getreai.github.io repository](https://github.com/getreai/getreai.github.io), owned by the `getreai` organization. The app development code currently remains in the local workspace; the separate personal repository was deleted.
+The public address is <https://getreai.github.io/>. The landing page is in the [getreai.github.io repository](https://github.com/getreai/getreai.github.io), owned by the `getreai` organization. The app development code is also saved on its `workspace-development` branch; the separate personal repository was deleted.
 
 1. A visitor opens the public landing page and learns what ReAI offers.
 2. They choose **Log in** or **Create account**. They can request a password reset if needed.
@@ -40,13 +40,14 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Prepared a landing page in `landing/`.
 - [x] Wrote an initial workspace in `web/` with account forms, project and task creation and editing, completion, deletion, project archiving, task filters, dashboard counts, and a basic month calendar. These flows still need end-to-end testing.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
+- [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Added a GitHub Pages workflow that deploys `web/` in the personal development repository; the organization site currently publishes its own landing page.
 
 The code is an initial implementation. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. The organization site currently shows a coming-soon landing page; it does not yet provide login. A combined landing and workspace is available as a local preview; accounts remain unavailable until Supabase is configured.
 
 ## Remaining implementation steps
 
-1. **Set up Supabase:** Create a free project, apply the schema, and configure the site URL, authentication redirects, and email delivery. Store only the project's public URL and publishable key in frontend configuration.
+1. **Set up Supabase:** Connect the existing project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes. Configure the site URL, authentication redirects, and email delivery. Store only the project's public URL and publishable key in frontend configuration.
 2. **Join the pages:** Make the landing page the entry point, add Log in and Create account links, and route authenticated users to the workspace. Remove the per-visitor connection setup screen.
 3. **Finish the workspace:** Verify project and task editing, dashboard views, and any missing first-release behavior against the connected database.
 4. **Test privacy and functionality:** Test registration, email confirmation, login, password reset, logout, project and task operations, calendar dates, and responsive layouts. Use two separate accounts to verify that neither can read or modify the other's data.
