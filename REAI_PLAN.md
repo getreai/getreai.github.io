@@ -4,7 +4,7 @@
 
 ReAI is a personal workspace for organizing projects, tasks, and schedules, with room to add research and AI assistance later.
 
-## Website and user journey
+## Planned website and user journey
 
 The public address is <https://getreai.github.io/>. The landing page is in the [getreai.github.io repository](https://github.com/getreai/getreai.github.io), owned by the `getreai` organization. The app development code is also saved on its `workspace-development` branch; the separate personal repository was deleted.
 
@@ -38,9 +38,10 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Created the public `getreai/getreai.github.io` repository and built its GitHub Pages landing page.
 - [x] Prepared a landing page in `landing/`.
 - [x] Wrote an initial workspace in `web/` with account forms, project and task creation and editing, completion, deletion, project archiving, task filters, dashboard counts, and a basic month calendar. These flows still need end-to-end testing.
+- [x] Added a browser-only workspace preview. Basic storage checks covered creating a project and creating, completing, and deleting a task; a full browser walkthrough is still needed.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
-- [x] Added a GitHub Pages workflow that deploys `web/` in the personal development repository; the organization site currently publishes its own landing page.
+- [x] Saved the app and a `web/` deployment workflow on the organization's `workspace-development` branch; the organization site's `main` branch currently publishes its separate landing page.
 
 The code is an initial implementation. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. The organization site currently shows a coming-soon landing page; it does not yet provide login. A combined landing and workspace is available as a local preview; accounts remain unavailable until Supabase is configured.
 
