@@ -1,4 +1,6 @@
 export function normalizeDoi(input){const doi=input.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'');if(!/^10\.\d{4,9}\/\S+$/i.test(doi)||doi.length>255)throw new Error('Enter a valid DOI, such as 10.1038/nature12373.');return doi;}
 export function crossrefMetadata(message){const m=message||{};return {doi:typeof m.DOI==='string'?m.DOI:'',title:Array.isArray(m.title)?String(m.title[0]||''):'',authors:Array.isArray(m.author)?m.author.map(a=>[a.given,a.family].filter(Boolean).join(' ')).filter(Boolean).join('; '):'',journal:Array.isArray(m['container-title'])?String(m['container-title'][0]||''):'',year:String(m.published?.['date-parts']?.[0]?.[0]||m.issued?.['date-parts']?.[0]?.[0]||'')};}
-const bibValue=value=>String(value||'').replace(/\\/g,'\\textbackslash{}').replace(/[{}]/g,'').replace(/[\r\n]+/g,' ').trim();
+// Treat user-provided metadata as plain text, not as trusted LaTeX commands.
+const bibEscapes={'\\':'\\textbackslash{}','{':'\\{','}':'\\}','%':'\\%','&':'\\&','#':'\\#','_':'\\_','$':'\\$','^':'\\textasciicircum{}','~':'\\textasciitilde{}'};
+const bibValue=value=>String(value||'').replace(/[\r\n]+/g,' ').replace(/[\\{}%&#_$^~]/g,char=>bibEscapes[char]).trim();
 export function toBibtex(papers){return papers.map((p,i)=>{const fields=[['title',p.title],['author',p.authors.replace(/;\s*/g,' and ')],['journal',p.journal],['year',p.year],['doi',p.doi]].filter(([,v])=>v&&v.trim()).map(([k,v])=>`  ${k} = {${bibValue(v)}}`).join(',\n');return `@article{reai${i+1},\n${fields}\n}`;}).join('\n\n')+'\n';}
