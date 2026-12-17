@@ -50,12 +50,14 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
 
-The code is an initial implementation. The public site includes the browser-only workspace preview, research space, notes board, and backup tools. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. Accounts remain unavailable until Supabase is configured. A full browser walkthrough of the latest features is still needed.
+The code is an initial implementation. The public site includes the browser-only workspace preview, research space, notes board, and backup tools. The task board, templates, trash, DOI lookup, reading list, and citations are on `workspace-development` and are not yet published. Automated checks passed for templates, trash restore, citation formatting, linked notes, and backup compatibility; Crossref responded to a connection check. A full browser walkthrough is still needed.
+
+Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. Accounts remain unavailable until Supabase is configured.
 
 ## Remaining implementation steps
 
 1. **Make the existing preview dependable:** Test project and task management, research, notes, backups, calendar dates, and responsive layouts. Verify that changes survive a browser refresh and improve empty and error states.
-2. **Verify the next workspace improvements:** Walk through global search, labels, and note-to-task conversion in the browser, including backup compatibility and mobile layouts.
+2. **Verify the next workspace improvements:** Walk through global search, labels, note-to-task conversion, the task board, trash, templates, DOI lookup, reading lists, citations, and note backlinks in the browser, including backup compatibility and mobile layouts.
 3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
 4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.
 5. **Publish and verify:** Deploy the chosen release from `main`, test the public website on desktop and mobile, and verify any authentication redirects when accounts are enabled.
