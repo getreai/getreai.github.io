@@ -50,16 +50,34 @@ The code is an initial implementation. The public site includes the browser-only
 
 ## Remaining implementation steps
 
-1. **Build the workspace first:** Implement and test project and task management, dashboard views, the calendar, responsive layout, and browser-only preview storage.
-2. **Preview and refine:** Verify that project and task changes survive a refresh in the same browser, filters and calendar dates work, and empty and error states are understandable.
+1. **Make the existing preview dependable:** Test project and task management, research, notes, backups, calendar dates, and responsive layouts. Verify that changes survive a browser refresh and improve empty and error states.
+2. **Build the next workspace improvements:** Add global search across projects, tasks, notes, and research; labels and tags; and a note-to-task action. Include backup compatibility and tests for each feature.
 3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
 4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.
 5. **Publish and verify:** Deploy the chosen release from `main`, test the public website on desktop and mobile, and verify any authentication redirects when accounts are enabled.
 
-## Later possibilities
+## Feature roadmap
 
-1. **Dependable workspace:** Add task notes, recurring dates, stronger search, week and month planning, and continue improving backup and restore.
-2. **Research space:** Test and refine the browser-only research space, including questions, notes, links, references, journal entries, task connections, and backup/restore. Design cloud storage separately before enabling accounts.
-3. **AI assistance:** Summarize selected material, suggest tasks and outlines, and answer questions with links back to sources. Users review proposed changes before they are applied.
-4. **Accounts and sync:** Add registration, private per-user data, cross-device sync, and account backup after the Supabase workflow is approved and tested.
-5. **Further expansion:** Consider collaboration, reminders, calendar integrations, literature search, citations, and research reports. Define privacy and costs before implementation.
+### Next: connect the workspace
+
+- [ ] Global search across projects, tasks, notes, and research materials.
+- [ ] Labels and tags to organize work across projects and filter results.
+- [ ] Convert a note or checklist item into a task while retaining its source.
+- [ ] Task board with To do, In progress, and Done views.
+- [ ] Recoverable trash for accidentally deleted items and project templates.
+
+### Then: strengthen research
+
+- [ ] DOI lookup to suggest publication metadata using [Crossref's REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/); let users review the result.
+- [ ] Reading list with reading status, priority, and notes.
+- [ ] Structured citation details and export; linked notes and backlinks.
+- [ ] Evaluate PDF attachments and annotations, including storage, access, and cost requirements.
+
+### Later: planning, AI, and accounts
+
+- [ ] Milestones, task dependencies, timeline, recurring tasks, and reminders.
+- [ ] AI suggestions for selected materials, such as summaries, next tasks, and project updates. Show supporting sources and require user review before applying changes.
+- [ ] Accounts, private cloud storage, sync, and backup after the Supabase workflow and privacy tests are approved.
+- [ ] Consider collaboration, shared projects, calendar integrations, literature search, and research reports. Define scope, privacy, and costs before implementation.
+
+The roadmap is proposed work, not a list of completed features. Reliable reminders and shared access depend on suitable backend infrastructure; browser-only storage should not be the sole copy of important research.
