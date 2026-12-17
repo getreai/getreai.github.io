@@ -8,10 +8,9 @@ ReAI is a personal workspace for organizing projects, tasks, and schedules, with
 
 The public address is <https://getreai.github.io/>. The landing page is in the [getreai.github.io repository](https://github.com/getreai/getreai.github.io), owned by the `getreai` organization. The app development code is also saved on its `workspace-development` branch; the separate personal repository was deleted.
 
-1. A visitor opens the public landing page and learns what ReAI offers.
-2. They choose **Log in** or **Create account**. They can request a password reset if needed.
-3. After signing in, they enter a private workspace with their dashboard, projects, tasks, and calendar.
-4. They can sign out and return to the landing page.
+1. A visitor opens the public landing page and can try the workspace without an account.
+2. During this preview phase, projects and tasks stay in the current browser only; they are not synced or account-protected and may be lost if browser data is cleared.
+3. Later, users will be able to register or log in to a private synced workspace and reset their password.
 
 Visitors should never have to enter the application's Supabase URL or publishable key themselves. The app must never expose a Supabase secret or service-role key in its public code.
 
@@ -47,11 +46,11 @@ The code is an initial implementation. Supabase has not been connected, the secu
 
 ## Remaining implementation steps
 
-1. **Set up Supabase:** Connect the existing project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes. Configure the site URL, authentication redirects, and email delivery. Store only the project's public URL and publishable key in frontend configuration.
-2. **Join the pages:** Make the landing page the entry point, add Log in and Create account links, and route authenticated users to the workspace. Remove the per-visitor connection setup screen.
-3. **Finish the workspace:** Verify project and task editing, dashboard views, and any missing first-release behavior against the connected database.
-4. **Test privacy and functionality:** Test registration, email confirmation, login, password reset, logout, project and task operations, calendar dates, and responsive layouts. Use two separate accounts to verify that neither can read or modify the other's data.
-5. **Publish and verify:** Deploy from `main`, open the public URL, and test the full journey on desktop and mobile. Confirm the site works after refresh and that authentication redirects return to the correct address.
+1. **Build the workspace first:** Implement and test project and task management, dashboard views, the calendar, responsive layout, and browser-only preview storage.
+2. **Preview and refine:** Verify that project and task changes survive a refresh in the same browser, filters and calendar dates work, and empty and error states are understandable.
+3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
+4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.
+5. **Publish and verify:** Deploy the chosen release from `main`, test the public website on desktop and mobile, and verify any authentication redirects when accounts are enabled.
 
 ## Later possibilities
 
