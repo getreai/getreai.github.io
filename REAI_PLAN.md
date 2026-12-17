@@ -40,11 +40,12 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Wrote an initial workspace in `web/` with account forms, project and task creation and editing, completion, deletion, project archiving, task filters, dashboard counts, and a basic month calendar. These flows still need end-to-end testing.
 - [x] Added a browser-only workspace preview. Basic storage checks covered creating a project and creating, completing, and deleting a task; a full browser walkthrough is still needed.
 - [x] Added project descriptions, preview subtasks, and JSON backup/export and restore. These changes need a full browser walkthrough before release.
+- [x] Built a browser-preview research space for project questions, notes, links, references, and journal entries, with task links and backup support. Full browser testing remains.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved the app and a `web/` deployment workflow on the organization's `workspace-development` branch; the organization site's `main` branch currently publishes its separate landing page.
 
-The code is an initial implementation. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. The organization site currently shows a coming-soon landing page; it does not yet provide login. A combined landing and workspace is available as a local preview; accounts remain unavailable until Supabase is configured.
+The code is an initial implementation. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. The organization site publishes an earlier browser-only workspace preview; newer development-branch features are not necessarily live. Accounts remain unavailable until Supabase is configured.
 
 ## Remaining implementation steps
 
@@ -57,7 +58,7 @@ The code is an initial implementation. Supabase has not been connected, the secu
 ## Later possibilities
 
 1. **Dependable workspace:** Add task notes, recurring dates, stronger search, week and month planning, and continue improving backup and restore.
-2. **Research space:** Save research questions, notes, links, references, and a research journal within projects; connect materials to tasks.
+2. **Research space:** Test and refine the browser-only research space, including questions, notes, links, references, journal entries, task connections, and backup/restore. Design cloud storage separately before enabling accounts.
 3. **AI assistance:** Summarize selected material, suggest tasks and outlines, and answer questions with links back to sources. Users review proposed changes before they are applied.
 4. **Accounts and sync:** Add registration, private per-user data, cross-device sync, and account backup after the Supabase workflow is approved and tested.
 5. **Further expansion:** Consider collaboration, reminders, calendar integrations, literature search, citations, and research reports. Define privacy and costs before implementation.
