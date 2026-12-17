@@ -48,6 +48,7 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Evaluated PDF attachments and annotation options in `PDF_OPTIONS.md`; PDF uploads and annotations are not implemented.
 - [x] Implemented preview milestones, same-project task dependencies with cycle checks, a chronological timeline, daily/weekly/monthly repeat-on-completion, and in-app reminders. Reminders only appear while the page is open; they are not background notifications. Automated logic and backup tests pass; browser testing remains.
 - [x] Added a local source-selection and request-review screen for future AI assistance. It does not send data or generate AI responses, and applying suggestions is not available.
+- [x] Performed an isolated desktop browser walkthrough of project and task creation, note-to-task conversion, global search, and persistence after refresh. Fixed hidden form fields being shown and task creation losing the selected project; both fixes were rechecked in a fresh preview. Other flows and mobile layout remain to be tested.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
@@ -58,7 +59,7 @@ Supabase has not been connected, the security rules have not been applied or ver
 
 ## Remaining implementation steps
 
-1. **Make the existing preview dependable:** Test project and task management, research, notes, backups, calendar dates, and responsive layouts. Verify that changes survive a browser refresh and improve empty and error states.
+1. **Make the existing preview dependable:** Continue browser testing of project and task management, research, notes, backups, calendar dates, and responsive layouts. Basic project/task creation, note-to-task conversion, search, and refresh persistence were checked locally; backup restore and mobile testing remain.
 2. **Verify the next workspace improvements:** Walk through global search, labels, note-to-task conversion, the task board, trash, templates, DOI lookup, reading lists, citations, and note backlinks in the browser, including backup compatibility and mobile layouts.
 3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
 4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.

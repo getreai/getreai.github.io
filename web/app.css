@@ -12,3 +12,4 @@
 .reading-space{margin-top:20px}.reading-space[hidden]{display:none}.reading-space .actions{margin:12px 0}.paper-backlinks{display:block;margin-top:10px;color:#6255ae!important}#doiReview{background:#f4f2fb;padding:12px;border-radius:8px}#doiReview[hidden]{display:none}
 .milestone-label{display:flex;align-items:center;gap:8px}.milestone-label input{width:auto;margin:0}#previewPlanningFields small{color:#777482;line-height:1.5}
 .ai-preparation{margin-top:20px}.ai-preparation[hidden]{display:none}.ai-source{display:flex;align-items:center;gap:8px}.ai-source input{width:auto;margin:0}.ai-source small{font-weight:400;color:#777482}#aiReview{padding:12px;margin-top:12px;background:#f7f6fa;border-radius:8px}
+[hidden]{display:none!important}
