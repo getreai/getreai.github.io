@@ -46,6 +46,8 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Implemented a preview task board, project templates, and recoverable trash for whole tasks, notes, research items, and reading-list references. Checklist and subtask item deletions are not recoverable. Browser walkthrough remains.
 - [x] Implemented preview DOI lookup with an explicit metadata review, a project reading list, structured citation fields, BibTeX export, and links from references to notes with backlinks. These need browser and compatibility testing.
 - [x] Evaluated PDF attachments and annotation options in `PDF_OPTIONS.md`; PDF uploads and annotations are not implemented.
+- [x] Implemented preview milestones, same-project task dependencies with cycle checks, a chronological timeline, daily/weekly/monthly repeat-on-completion, and in-app reminders. Reminders only appear while the page is open; they are not background notifications. Automated logic and backup tests pass; browser testing remains.
+- [x] Added a local source-selection and request-review screen for future AI assistance. It does not send data or generate AI responses, and applying suggestions is not available.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
@@ -81,8 +83,8 @@ Supabase has not been connected, the security rules have not been applied or ver
 
 ### Later: planning, AI, and accounts
 
-- [ ] Milestones, task dependencies, timeline, recurring tasks, and reminders.
-- [ ] AI suggestions for selected materials, such as summaries, next tasks, and project updates. Show supporting sources and require user review before applying changes.
+- [x] Implemented in preview: milestones, task dependencies, dated timeline, daily/weekly/monthly recurring tasks, and in-app reminders while open. Full browser testing and reliable background reminders remain.
+- [ ] AI suggestions for selected materials, such as summaries, next tasks, and project updates. Local source selection is prepared; choose a provider and secure backend, show supporting sources, and require user review before applying changes.
 - [ ] Accounts, private cloud storage, sync, and backup after the Supabase workflow and privacy tests are approved.
 - [ ] Consider collaboration, shared projects, calendar integrations, literature search, and research reports. Define scope, privacy, and costs before implementation.
 
