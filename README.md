@@ -4,7 +4,7 @@
 
 ReAI is a work-in-progress workspace for projects, tasks, research, and notes. Try the browser preview at [getreai.github.io](https://getreai.github.io/) and select **Try the workspace**.
 
-The development version organizes the workspace into Dashboard, Projects, Tasks, Research, Notes, Calendar, and Settings tabs. Open a project to keep its context visible while navigating its work. Availability on the public site depends on the latest deployment.
+The workspace is organized into Dashboard, Projects, Tasks, Research, Notes, Calendar, and Settings tabs. Open a project to keep its context visible while navigating its work.
 
 ## What you can do
 
