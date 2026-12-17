@@ -27,7 +27,7 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 
 ## Hosting and data
 
-- **GitHub Pages:** host the public website from the organization repository. Integrate the browser app into that site's deployment after it is ready.
+- **GitHub Pages:** host the public browser-only workspace preview from the organization repository's `main` branch.
 - **Supabase:** provide authentication and a PostgreSQL database for projects and tasks.
 - **Cost:** start with available free tiers; check their current limits before launch.
 - **Domain:** use the GitHub Pages address initially; consider a custom domain later.
@@ -44,9 +44,9 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Added a browser-preview notes board with colors, pinning, checklists, search, archiving, optional project links, and backup support. Full browser testing remains.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
-- [x] Saved the app and a `web/` deployment workflow on the organization's `workspace-development` branch; the organization site's `main` branch currently publishes its separate landing page.
+- [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
 
-The code is an initial implementation. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. The organization site publishes an earlier browser-only workspace preview; newer development-branch features are not necessarily live. Accounts remain unavailable until Supabase is configured.
+The code is an initial implementation. The public site includes the browser-only workspace preview, research space, notes board, and backup tools. Supabase has not been connected, the security rules have not been applied or verified against real accounts, and the complete login-to-workspace journey has not been tested. Accounts remain unavailable until Supabase is configured. A full browser walkthrough of the latest features is still needed.
 
 ## Remaining implementation steps
 
