@@ -36,8 +36,11 @@ Run the current automated checks with Node.js:
 ```sh
 node tests/planning-research.mjs
 node tests/task-planning.mjs
+node tests/review-regressions.mjs
 ```
 
 The public `main` branch contains the published static files at its root. Development history, database drafts, and tests are on `workspace-development`. Supabase is not configured; never put a service-role or secret key in the public site.
+
+The preview checks workflow runs on development-branch pushes and pull requests. Publishing is a separate step: the current Pages configuration serves the static files on `main`, so changes on the development branch do not automatically go live. Review and test a release before copying the contents of `web/` to the published branch.
 
 See [REAI_PLAN.md](REAI_PLAN.md) for progress and the roadmap, and [PDF_OPTIONS.md](https://github.com/getreai/getreai.github.io/blob/workspace-development/PDF_OPTIONS.md) for the PDF attachment evaluation.

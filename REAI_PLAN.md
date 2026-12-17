@@ -34,6 +34,8 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 
 ## Work completed so far
 
+- [x] Improved preview backup restore to accept empty notes and backups larger than 5 MB; added regression coverage for a large Unicode backup. Added reading-list fields to global search and labels, and escaped special characters in BibTeX exports. Verified reference creation, author search, opening a result, and adding a label in a local browser. Browser backup restore and citation-manager compatibility checks remain.
+- [x] Added automated development-branch checks and a separate workspace database design draft. The draft is not a migration, has not been applied to the hosted project, and requires review and privacy testing before account work.
 - [x] Created the free `getreai` GitHub organization, controlled by `ngocloinguyen-vn`.
 - [x] Created the public `getreai/getreai.github.io` repository and built its GitHub Pages landing page.
 - [x] Prepared a landing page in `landing/`.
