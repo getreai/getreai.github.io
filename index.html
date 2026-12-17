@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planly — Project & Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">p</span><span>planly</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
+          <button class="nav-item" data-view="tasks"><span>✓</span>My tasks</button>
+          <button class="nav-item" data-view="projects"><span>▣</span>Projects</button>
+        </nav>
+        <div class="sidebar-section">
+          <div class="section-heading"><span>WORKSPACES</span><button id="addProjectIcon" title="Add project">+</button></div>
+          <div id="projectNav" class="project-nav"></div>
+        </div>
+        <div class="sidebar-footer">
+          <div class="help-card"><span class="spark">✦</span><div><strong>Make space for focus</strong><p>One clear next step at a time.</p></div></div>
+          <button class="profile"><span class="avatar">NL</span><span><strong>Ngoc</strong><small>Personal workspace</small></span><b>⌄</b></button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" aria-label="Open menu">☰</button>
+          <div class="crumb"><span id="viewLabel">Overview</span><span class="slash">/</span><span id="dateLabel"></span></div>
+          <div class="top-actions"><button class="icon-button" title="Search">⌕</button><button class="icon-button" title="Notifications">♧</button><button class="add-task" id="openTaskModal">+ Add task</button></div>
+        </header>
+
+        <section class="content" id="overviewView">
+          <div class="welcome-row"><div><p class="eyebrow" id="greeting">GOOD MORNING, NGOC</p><h1>Make today count.</h1><p class="subcopy">A calm view of what needs your attention.</p></div><div class="date-card"><span id="todayWeekday"></span><strong id="todayDate"></strong><small id="todayMonth"></small></div></div>
+          <section class="stats" aria-label="Progress summary">
+            <article><div class="stat-icon lavender">✓</div><div><span>Tasks completed</span><strong id="completedStat">0 <em>/ 0</em></strong></div><div class="progress-line"><i id="completionProgress"></i></div></article>
+            <article><div class="stat-icon peach">◷</div><div><span>Due this week</span><strong id="weekStat">0</strong></div><p>Keep your momentum going</p></article>
+            <article><div class="stat-icon mint">▣</div><div><span>Active projects</span><strong id="projectStat">0</strong></div><p id="projectStatus">Everything is on track</p></article>
+          </section>
+          <section class="dashboard-grid">
+            <div class="panel task-panel"><div class="panel-header"><div><h2>Up next</h2><p>Your most important tasks</p></div><button class="text-button" data-view="tasks">View all <span>→</span></button></div><div id="upNext" class="task-list"></div></div>
+            <div class="panel focus-panel"><div class="panel-header"><div><h2>Today’s focus</h2><p>Choose one thing to move forward</p></div><span class="focus-dot"></span></div><div class="focus-content"><span class="focus-quote">“</span><p id="focusText">Small steps compound into meaningful progress.</p><button id="randomFocus">New thought ↻</button></div></div>
+          </section>
+          <section class="projects-section"><div class="panel-header"><div><h2>Projects in motion</h2><p>Keep an eye on what matters</p></div><button class="text-button" data-view="projects">See projects <span>→</span></button></div><div id="projectCards" class="project-cards"></div></section>
+        </section>
+
+        <section class="content hidden" id="tasksView"><div class="page-heading"><div><p class="eyebrow">YOUR WORK</p><h1>My tasks</h1><p class="subcopy">Keep the next right thing visible.</p></div><button class="add-task" id="openTaskModal2">+ Add task</button></div><div class="filters" id="taskFilters"><button class="filter active" data-filter="all">All tasks</button><button class="filter" data-filter="today">Due today</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="done">Completed</button></div><div class="panel all-tasks"><div id="allTasks" class="task-list"></div></div></section>
+
+        <section class="content hidden" id="projectsView"><div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACES</p><h1>Projects</h1><p class="subcopy">The bigger picture, at a glance.</p></div><button class="add-task" id="openProjectModal">+ New project</button></div><div id="allProjects" class="project-cards large"></div></section>
+      </main>
+    </div>
+
+    <dialog id="taskModal"><form method="dialog" id="taskForm"><div class="modal-heading"><div><p class="eyebrow">NEW TASK</p><h2>Add something meaningful</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><label>Task name<input required id="taskTitle" placeholder="e.g. Prepare the project brief" autocomplete="off"></label><div class="form-grid"><label>Project<select id="taskProject"></select></label><label>Due date<input id="taskDue" type="date"></label></div><label>Priority<select id="taskPriority"><option value="high">High priority</option><option value="medium" selected>Medium priority</option><option value="low">Low priority</option></select></label><div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button class="add-task" value="default">Add task</button></div></form></dialog>
+    <dialog id="projectModal"><form method="dialog" id="projectForm"><div class="modal-heading"><div><p class="eyebrow">NEW PROJECT</p><h2>Start a new chapter</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><label>Project name<input required id="projectName" placeholder="e.g. Website refresh" autocomplete="off"></label><label>Colour<select id="projectColor"><option value="#7c6ee6">Lavender</option><option value="#e17764">Terracotta</option><option value="#369b86">Sage</option><option value="#d69a36">Amber</option></select></label><div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button class="add-task" value="default">Create project</button></div></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
