@@ -48,6 +48,8 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Evaluated PDF attachments and annotation options in `PDF_OPTIONS.md`; PDF uploads and annotations are not implemented.
 - [x] Implemented preview milestones, same-project task dependencies with cycle checks, a chronological timeline, daily/weekly/monthly repeat-on-completion, and in-app reminders. Reminders only appear while the page is open; they are not background notifications. Automated logic and backup tests pass; browser testing remains.
 - [x] Added a local source-selection and request-review screen for future AI assistance. It does not send data or generate AI responses, and applying suggestions is not available.
+- [x] Performed an isolated desktop browser walkthrough of project and task creation, note-to-task conversion, global search, and persistence after refresh. Fixed hidden form fields being shown and task creation losing the selected project; both fixes were rechecked in a fresh preview. Other flows and mobile layout remain to be tested.
+- [x] Reorganized the workspace into Dashboard, Projects, Tasks, Research, Notes, Calendar, and Settings tabs with a blue theme and project context navigation. Tested project selection, task and note creation, backup settings, and a narrow-screen layout locally; this version is included in the public release.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
@@ -58,7 +60,7 @@ Supabase has not been connected, the security rules have not been applied or ver
 
 ## Remaining implementation steps
 
-1. **Make the existing preview dependable:** Test project and task management, research, notes, backups, calendar dates, and responsive layouts. Verify that changes survive a browser refresh and improve empty and error states.
+1. **Make the existing preview dependable:** Continue browser testing of project and task management, research, notes, backups, calendar dates, and responsive layouts. Basic project/task creation, note-to-task conversion, search, and refresh persistence were checked locally; backup restore and mobile testing remain.
 2. **Verify the next workspace improvements:** Walk through global search, labels, note-to-task conversion, the task board, trash, templates, DOI lookup, reading lists, citations, and note backlinks in the browser, including backup compatibility and mobile layouts.
 3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
 4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.
@@ -80,6 +82,21 @@ Supabase has not been connected, the security rules have not been applied or ver
 - [x] Implemented in preview: reading list with reading status, priority, and notes.
 - [x] Implemented in preview: citation fields, BibTeX export, a linked note per reference, and note backlinks; expand citation formats and linking after testing.
 - [x] Evaluated PDF attachments and annotations in `PDF_OPTIONS.md`; implementation remains deferred.
+
+### Research-management ideas and open-source candidates
+
+Research reviewed 18 December 2026. These are candidates, not dependencies or completed integrations. Prioritize validation and backup of existing work before adding services. Check the exact version, transitive licenses, security, privacy, and service terms before adoption.
+
+| Priority | ReAI feature | Candidate and implementation notes |
+| --- | --- | --- |
+| Next | Import and export BibTeX, RIS, and CSL-JSON; format references in common styles with a preview. | Evaluate [Citation.js](https://github.com/citation-js/citation-js), a browser-capable MIT-licensed library. [CSL styles](https://github.com/citation-style-language/styles#licensing) are separately CC BY-SA 3.0 and require attribution; verify exact styles, locale licenses, and notices. Test round trips without overwriting source data. |
+| Next | Duplicate detection and metadata review: identify candidate duplicates by DOI or title/author/year, then let users compare and choose what to merge. | Inspired by [JabRef](https://github.com/JabRef/jabref), an MIT-licensed Java desktop app. Use it as a feature reference; its desktop implementation is not a drop-in browser component. Preserve both records until the user confirms a merge. |
+| Next | Literature library: hierarchical collections, tags, search, reading status, ratings, and project links. | Draw on [JabRef's collection and reading workflows](https://github.com/JabRef/jabref) and the existing ReAI reading list. Avoid duplicating existing project tags; include import/export and backups. |
+| Later | Capture a reference from a DOI, URL, or a browser extension, with a review screen for extracted metadata. | [Zotero Connector](https://github.com/zotero/zotero-docs/blob/main/content/connector.md) illustrates one-click capture. Start with DOI and file import; a new extension requires browser permissions, privacy review, and separate maintenance. Zotero's source is generally [AGPL-3.0](https://github.com/zotero/zotero-docs/blob/main/content/licensing.md); review exact components before any reuse. |
+| Later | In-browser PDF reading and page-linked annotations connected to notes and citations. | Evaluate [PDF.js](https://github.com/mozilla/pdf.js), Apache-2.0, for rendering—not as a complete annotation or storage solution. First decide file permissions, private storage, backup, browser quotas, and annotation persistence; see `PDF_OPTIONS.md`. |
+| Later | Suggest bibliographic metadata and references from user-provided PDFs, with user review before saving. | Evaluate [GROBID](https://github.com/grobidOrg/grobid), whose core is Apache-2.0. It is a server-side service, not a GitHub Pages browser library; review its [pdfalto dependency and licensing](https://github.com/grobidOrg/grobid/blob/master/doc/Frequently-asked-questions.md), compute cost, data transfer, and user consent. |
+
+**Suggested sequence:** validate the current preview → prototype Citation.js import/export and reviewable deduplication → refine literature collections → plan optional PDF handling and metadata extraction. Keep external-service calls explicit, identify where user content goes, and require review before importing or changing records.
 
 ### Later: planning, AI, and accounts
 
