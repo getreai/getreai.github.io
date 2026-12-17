@@ -82,6 +82,21 @@ Supabase has not been connected, the security rules have not been applied or ver
 - [x] Implemented in preview: citation fields, BibTeX export, a linked note per reference, and note backlinks; expand citation formats and linking after testing.
 - [x] Evaluated PDF attachments and annotations in `PDF_OPTIONS.md`; implementation remains deferred.
 
+### Research-management ideas and open-source candidates
+
+Research reviewed 18 December 2026. These are candidates, not dependencies or completed integrations. Prioritize validation and backup of existing work before adding services. Check the exact version, transitive licenses, security, privacy, and service terms before adoption.
+
+| Priority | ReAI feature | Candidate and implementation notes |
+| --- | --- | --- |
+| Next | Import and export BibTeX, RIS, and CSL-JSON; format references in common styles with a preview. | Evaluate [Citation.js](https://github.com/citation-js/citation-js), a browser-capable MIT-licensed library. [CSL styles](https://github.com/citation-style-language/styles#licensing) are separately CC BY-SA 3.0 and require attribution; verify exact styles, locale licenses, and notices. Test round trips without overwriting source data. |
+| Next | Duplicate detection and metadata review: identify candidate duplicates by DOI or title/author/year, then let users compare and choose what to merge. | Inspired by [JabRef](https://github.com/JabRef/jabref), an MIT-licensed Java desktop app. Use it as a feature reference; its desktop implementation is not a drop-in browser component. Preserve both records until the user confirms a merge. |
+| Next | Literature library: hierarchical collections, tags, search, reading status, ratings, and project links. | Draw on [JabRef's collection and reading workflows](https://github.com/JabRef/jabref) and the existing ReAI reading list. Avoid duplicating existing project tags; include import/export and backups. |
+| Later | Capture a reference from a DOI, URL, or a browser extension, with a review screen for extracted metadata. | [Zotero Connector](https://github.com/zotero/zotero-docs/blob/main/content/connector.md) illustrates one-click capture. Start with DOI and file import; a new extension requires browser permissions, privacy review, and separate maintenance. Zotero's source is generally [AGPL-3.0](https://github.com/zotero/zotero-docs/blob/main/content/licensing.md); review exact components before any reuse. |
+| Later | In-browser PDF reading and page-linked annotations connected to notes and citations. | Evaluate [PDF.js](https://github.com/mozilla/pdf.js), Apache-2.0, for rendering—not as a complete annotation or storage solution. First decide file permissions, private storage, backup, browser quotas, and annotation persistence; see `PDF_OPTIONS.md`. |
+| Later | Suggest bibliographic metadata and references from user-provided PDFs, with user review before saving. | Evaluate [GROBID](https://github.com/grobidOrg/grobid), whose core is Apache-2.0. It is a server-side service, not a GitHub Pages browser library; review its [pdfalto dependency and licensing](https://github.com/grobidOrg/grobid/blob/master/doc/Frequently-asked-questions.md), compute cost, data transfer, and user consent. |
+
+**Suggested sequence:** validate the current preview → prototype Citation.js import/export and reviewable deduplication → refine literature collections → plan optional PDF handling and metadata extraction. Keep external-service calls explicit, identify where user content goes, and require review before importing or changing records.
+
 ### Later: planning, AI, and accounts
 
 - [x] Implemented in preview: milestones, task dependencies, dated timeline, daily/weekly/monthly recurring tasks, and in-app reminders while open. Full browser testing and reliable background reminders remain.
