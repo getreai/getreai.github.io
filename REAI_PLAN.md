@@ -42,6 +42,7 @@ Visitors should never have to enter the application's Supabase URL or publishabl
 - [x] Added project descriptions, preview subtasks, and JSON backup/export and restore. These changes need a full browser walkthrough before release.
 - [x] Built a browser-preview research space for project questions, notes, links, references, and journal entries, with task links and backup support. Full browser testing remains.
 - [x] Added a browser-preview notes board with colors, pinning, checklists, search, archiving, optional project links, and backup support. Full browser testing remains.
+- [x] Implemented browser-preview global search, labels on workspace items, and note/checklist-to-task conversion with source references. Storage and backup checks passed; a full browser walkthrough is still needed.
 - [x] Wrote a proposed Supabase schema and row-level security rules in `supabase/schema.sql`.
 - [x] Created a Supabase project; it is not yet connected to the app.
 - [x] Saved development code on the organization's `workspace-development` branch and published the workspace preview, research space, and notes board from `main`.
@@ -51,7 +52,7 @@ The code is an initial implementation. The public site includes the browser-only
 ## Remaining implementation steps
 
 1. **Make the existing preview dependable:** Test project and task management, research, notes, backups, calendar dates, and responsive layouts. Verify that changes survive a browser refresh and improve empty and error states.
-2. **Build the next workspace improvements:** Add global search across projects, tasks, notes, and research; labels and tags; and a note-to-task action. Include backup compatibility and tests for each feature.
+2. **Verify the next workspace improvements:** Walk through global search, labels, and note-to-task conversion in the browser, including backup compatibility and mobile layouts.
 3. **Add accounts later:** Connect the existing Supabase project, inspect its database, and agree on a local-first or hosted-first workflow. Before changing the hosted project, review and approve the proposed schema and settings changes.
 4. **Test account privacy:** Test registration, password reset, logout, and data isolation with two separate accounts before relying on cloud storage.
 5. **Publish and verify:** Deploy the chosen release from `main`, test the public website on desktop and mobile, and verify any authentication redirects when accounts are enabled.
@@ -60,9 +61,9 @@ The code is an initial implementation. The public site includes the browser-only
 
 ### Next: connect the workspace
 
-- [ ] Global search across projects, tasks, notes, and research materials.
-- [ ] Labels and tags to organize work across projects and filter results.
-- [ ] Convert a note or checklist item into a task while retaining its source.
+- [x] Implemented in preview: global search across projects, tasks, notes, and research materials; needs browser testing.
+- [x] Implemented in preview: labels on workspace items and label filtering; needs browser testing.
+- [x] Implemented in preview: convert a note or checklist item into a task while retaining its source; needs browser testing.
 - [ ] Task board with To do, In progress, and Done views.
 - [ ] Recoverable trash for accidentally deleted items and project templates.
 
